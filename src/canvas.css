@@ -1,0 +1,218 @@
+/* ── Global Pastel Creative Canvas (Seamless below the Banner) ── */
+#wrap{
+  position:relative;
+  overflow:clip;
+  background:linear-gradient(
+    180deg,
+    #FFF9F4 0%,
+    #FBF3FC 18%,
+    #F2F8FC 40%,
+    #F9F4FD 62%,
+    #FFF3F6 84%,
+    #FFF9F4 100%
+  );
+}
+
+.pastel-canvas{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+/* Layer A: Tactile warm sketchbook paper texture (lightweight repeating vector tile) */
+.canvas-paper{
+  position:absolute;
+  inset:0;
+  opacity:.9;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%233B2848' fill-opacity='.045'%3E%3Ccircle cx='18' cy='22' r='1.1'/%3E%3Ccircle cx='78' cy='16' r='1'/%3E%3Ccircle cx='118' cy='58' r='1.2'/%3E%3Ccircle cx='48' cy='82' r='1'/%3E%3Ccircle cx='96' cy='112' r='1.1'/%3E%3Ccircle cx='14' cy='106' r='.9'/%3E%3Ccircle cx='66' cy='48' r='.9'/%3E%3Ccircle cx='126' cy='18' r='.9'/%3E%3C/g%3E%3Cg fill='%23C4B1ED' fill-opacity='.12'%3E%3Ccircle cx='34' cy='44' r='1.5'/%3E%3Ccircle cx='102' cy='86' r='1.5'/%3E%3Ccircle cx='58' cy='124' r='1.4'/%3E%3C/g%3E%3Cpath d='M8 38l12-4M74 26l10 3M32 114l14-3M96 76l11 4' stroke='%233B2848' stroke-opacity='.04' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size:140px 140px;
+}
+
+/* Layer B: 5 Large soft ambient pastel gradient blobs visible across the canvas */
+.canvas-blobs{
+  position:absolute;
+  inset:0;
+}
+.canvas-blob{
+  position:absolute;
+  width:clamp(360px,46vw,640px);
+  aspect-ratio:1;
+  border-radius:46% 54% 58% 42%/44% 52% 48% 56%;
+  filter:blur(18px);
+  opacity:.9;
+  will-change:transform;
+}
+.canvas-blob--lav{
+  background:radial-gradient(circle at 42% 42%,rgba(196,177,237,.54),rgba(196,177,237,.24) 48%,transparent 74%);
+  animation:canvasDriftA 21s ease-in-out infinite alternate;
+}
+.canvas-blob--mint{
+  background:radial-gradient(circle at 46% 44%,rgba(131,201,190,.46),rgba(131,201,190,.2) 48%,transparent 74%);
+  animation:canvasDriftB 25s ease-in-out infinite alternate;
+}
+.canvas-blob--pink{
+  background:radial-gradient(circle at 44% 46%,rgba(243,160,184,.5),rgba(243,160,184,.22) 48%,transparent 74%);
+  animation:canvasDriftC 23s ease-in-out infinite alternate;
+}
+.canvas-blob--peach{
+  background:radial-gradient(circle at 42% 45%,rgba(255,201,168,.54),rgba(244,216,135,.26) 48%,transparent 74%);
+  animation:canvasDriftD 27s ease-in-out infinite alternate;
+}
+.canvas-blob--blue{
+  background:radial-gradient(circle at 45% 42%,rgba(138,187,233,.48),rgba(196,177,237,.22) 48%,transparent 74%);
+  animation:canvasDriftE 24s ease-in-out infinite alternate;
+}
+
+@keyframes canvasDriftA{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(52px,36px,0) scale(1.09)}
+}
+@keyframes canvasDriftB{
+  0%{transform:translate3d(0,0,0) scale(1.04)}
+  100%{transform:translate3d(-54px,40px,0) scale(.94)}
+}
+@keyframes canvasDriftC{
+  0%{transform:translate3d(0,0,0) scale(.96)}
+  100%{transform:translate3d(56px,-32px,0) scale(1.08)}
+}
+@keyframes canvasDriftD{
+  0%{transform:translate3d(0,0,0) scale(1.03)}
+  100%{transform:translate3d(-48px,-38px,0) scale(.95)}
+}
+@keyframes canvasDriftE{
+  0%{transform:translate3d(0,0,0) scale(.98)}
+  100%{transform:translate3d(44px,-34px,0) scale(1.07)}
+}
+
+/* Layer D: Soft slow-moving iridescent pastel light sheen */
+.canvas-light{
+  position:absolute;
+  inset:0 -25%;
+  opacity:.78;
+  will-change:transform;
+  background:
+    linear-gradient(118deg,
+      transparent 16%,
+      rgba(196,177,237,.18) 28%,
+      rgba(243,160,184,.18) 42%,
+      rgba(138,187,233,.18) 56%,
+      rgba(244,216,135,.15) 70%,
+      transparent 84%);
+  animation:canvasLightSweep 22s ease-in-out infinite alternate;
+}
+@keyframes canvasLightSweep{
+  0%{transform:translate3d(-6%,-1%,0)}
+  100%{transform:translate3d(6%,1%,0)}
+}
+
+/* Layer C: Floating pastel decorations tucked cleanly in outer gutters */
+.canvas-decos{
+  position:absolute;
+  inset:0;
+}
+.canvas-deco{
+  position:absolute;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  opacity:.66;
+  filter:drop-shadow(0 2px 6px rgba(196,177,237,.22));
+  will-change:transform,opacity;
+  animation:canvasDecoFloat var(--cdur,13s) ease-in-out infinite alternate;
+  animation-delay:var(--cdel,0s);
+}
+.canvas-deco svg{display:block}
+.canvas-deco--code span{
+  font:600 .8rem/1 var(--font-body);
+  padding:4px 9px;
+  border-radius:99px;
+  background:rgba(255,252,249,.86);
+  border:1.5px solid rgba(196,177,237,.6);
+  color:var(--color-plum);
+  letter-spacing:.02em;
+  box-shadow:0 4px 12px rgba(196,177,237,.2);
+}
+.tone-lav{color:#a98fe2}
+.tone-pink{color:#ec7fa0}
+.tone-mint{color:#5ab6a8}
+.tone-yellow{color:#e6bf55}
+.tone-blue{color:#6aa6df}
+.tone-peach{color:#ea9b6e}
+
+@keyframes canvasDecoFloat{
+  0%{transform:translate3d(0,8px,0) rotate(0deg);opacity:.54}
+  50%{opacity:.88}
+  100%{transform:translate3d(10px,-14px,0) rotate(var(--crot,14deg));opacity:.6}
+}
+
+/* ── Seamless per-section atmospheric washes (zero hard boundaries) ── */
+#wrap>.sec{
+  background:transparent;
+}
+#wrap>.sec::before{
+  content:"";
+  position:absolute;
+  inset:-80px 0;
+  z-index:0;
+  pointer-events:none;
+}
+#wrap>.sec>*{
+  position:relative;
+  z-index:1;
+}
+#about::before{
+  background:
+    radial-gradient(ellipse 68% 64% at 22% 38%,rgba(196,177,237,.32),transparent 72%),
+    radial-gradient(ellipse 56% 48% at 78% 76%,rgba(244,216,135,.22),rgba(131,201,190,.16) 46%,transparent 74%);
+}
+#skills::before{
+  background:
+    radial-gradient(ellipse 64% 66% at 74% 44%,rgba(138,187,233,.32),transparent 72%),
+    radial-gradient(ellipse 60% 60% at 26% 56%,rgba(131,201,190,.28),transparent 72%);
+}
+#experience::before{
+  background:
+    radial-gradient(ellipse 68% 64% at 30% 46%,rgba(196,177,237,.3),transparent 72%),
+    radial-gradient(ellipse 50% 46% at 78% 60%,rgba(244,216,135,.22),transparent 74%);
+}
+#projects::before{
+  background:
+    radial-gradient(ellipse 66% 64% at 50% 48%,rgba(243,160,184,.3),rgba(255,201,168,.24) 44%,transparent 74%);
+}
+#contact::before{
+  background:
+    radial-gradient(ellipse 64% 64% at 74% 44%,rgba(243,160,184,.3),transparent 72%),
+    radial-gradient(ellipse 60% 60% at 24% 56%,rgba(196,177,237,.3),transparent 72%);
+}
+
+/* Harmonious blend right under the banner */
+.pastel-canvas::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:76px;
+  pointer-events:none;
+  background:linear-gradient(to bottom,var(--color-background),transparent);
+}
+
+@media(max-width:1180px){
+  .canvas-deco{opacity:.52}
+  .canvas-deco:nth-child(even){display:none}
+}
+@media(max-width:760px){
+  .canvas-blob{width:clamp(260px,68vw,380px);filter:blur(14px);opacity:.82}
+  .canvas-deco{display:none}
+  .canvas-deco:nth-child(1),.canvas-deco:nth-child(2){
+    display:inline-flex;
+    opacity:.48;
+    transform:scale(.75);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .canvas-blob,.canvas-light,.canvas-deco{animation:none!important}
+  .canvas-deco{opacity:.55}
+}

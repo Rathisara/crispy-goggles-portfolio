@@ -1,0 +1,180 @@
+/* ── Projects Section Heading & Entrance ── */
+.proj-head h2{display:flex;flex-wrap:wrap}
+.proj-hchar{display:inline-block;opacity:0;transform:translate3d(0,18px,0) scale(.85)}
+#projects.is-in .proj-hchar{animation:skLetterIn .5s cubic-bezier(.34,1.56,.64,1) calc(var(--hi) * 42ms) both}
+.proj-underline{display:block;width:176px;height:12px;margin:2px 0 8px;overflow:visible}
+.proj-underline path{fill:none;stroke:url(#projUnderlineGrad);stroke-width:4;stroke-linecap:round;stroke-dasharray:195;stroke-dashoffset:195}
+#projects.is-in .proj-underline path{animation:skLineDraw .7s cubic-bezier(.22,1,.36,1) .16s both}
+.proj-sub{opacity:0;transform:translate3d(0,10px,0)}
+#projects.is-in .proj-sub{animation:skRise .55s ease .22s both}
+
+/* ── Projects Two-Column Layout (Portrait Left, Notebook Right) ── */
+.projects-layout{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+.projects-me{justify-self:center;position:relative;z-index:1;width:clamp(165px,42vw,215px);aspect-ratio:501/661;transform:rotate(-2deg)}
+.projects-me::before{content:"";position:absolute;inset:12% 4% 4%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-pink) 42%,transparent),transparent 72%);z-index:0}
+.projects-me-stage,.projects-me-float{position:relative;z-index:1;width:100%;height:100%}
+.projects-me-stage{opacity:0;transform:translate3d(0,30px,0) scale(.92)}
+#projects.is-in .projects-me-stage{animation:skMeIn .76s cubic-bezier(.34,1.56,.64,1) .2s both}
+#projects.is-in .projects-me-float{animation:skMeFloat 5s ease-in-out 1s infinite}
+@media(min-width:1100px){
+  .projects-layout{grid-template-columns:clamp(195px,17vw,240px) minmax(0,1fr);gap:clamp(20px,2.5vw,38px);align-items:center}
+  .projects-me{width:100%}
+}
+
+/* ── Scrapbook Meta Strip (Paper Plane, Page Pill, Kraft Tape Strip) ── */
+.jwrap{display:grid;gap:10px;width:100%;min-width:0;max-width:1040px;margin:0 auto;opacity:0;transform:translate3d(0,26px,0)}
+.jwrap.is-in{animation:skRise .68s cubic-bezier(.22,1,.36,1) .24s both}
+.jmeta{position:relative;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:0 12px}
+.jplane{width:54px;height:30px;overflow:visible}
+.jcount{position:relative;display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:4px;background:linear-gradient(135deg,#FDF8ED,#F7EFE0);border:1px solid rgba(196,177,237,.35);box-shadow:0 6px 16px rgba(40,33,50,.08);font-weight:700;font-size:.86rem;color:var(--mute);transform:rotate(-1deg)}
+.jcount svg{width:17px;height:17px;color:var(--plum)}
+.jcount-num{display:inline-block;min-width:1ch;text-align:center;color:var(--plum);animation:jNumPop .3s cubic-bezier(.34,1.56,.64,1) both}
+.jnote-strip{padding:5px 16px;font:600 1.05rem/1.1 var(--font-hand);color:var(--ink);background:linear-gradient(135deg,#F6DFBA,#EED0A2);box-shadow:0 6px 14px rgba(40,33,50,.09);transform:rotate(2deg);clip-path:polygon(2% 4%,98% 0,99% 46%,97% 100%,3% 96%,0 54%)}
+
+/* ── Stage & Scrapbook Surround Details ── */
+.jstage{position:relative;perspective:1700px;padding:18px 0 14px;overflow:hidden;outline:none;touch-action:pan-y;user-select:none}
+.jdeck-decos{position:absolute;inset:0;pointer-events:none;z-index:0}
+.jdeco{position:absolute;opacity:0}
+.jwrap.is-in .jdeco{animation:skFade .7s ease .5s forwards}
+.jdeco--tl{left:5%;top:28px;width:18px;height:18px;color:var(--color-pink)}
+.jdeco--tr{right:6%;top:36px;width:17px;height:17px;color:var(--color-lavender)}
+.jdeco-petal{position:absolute;width:11px;height:8px;border-radius:80% 10% 80% 10%;background:linear-gradient(135deg,#f9c9d8,var(--color-pink));opacity:0}
+.jwrap.is-in .jdeco-petal{animation:skFade .7s ease .55s forwards}
+.jdeco-petal--a{left:7%;bottom:54px;transform:rotate(-24deg)}
+.jdeco-petal--b{right:8%;bottom:58px;transform:rotate(28deg)}
+.jmargin-note{position:absolute;right:18px;bottom:4px;font:600 1rem/1.1 var(--font-hand);color:rgba(74,53,90,.66);transform:rotate(-3deg);opacity:0}
+.jwrap.is-in .jmargin-note{animation:skFade .7s ease .65s forwards}
+
+.jdeck-box{position:relative;z-index:1;display:grid;align-items:center}
+.jspreads{position:relative;height:518px;display:grid;place-items:center;transform-style:preserve-3d;opacity:0;transform:translate3d(0,22px,0) scale(.97)}
+.jwrap.is-in .jspreads{animation:jDeckRise .72s cubic-bezier(.22,1,.36,1) .3s both}
+
+/* ── Open Physical Hardcover Diary Spread ── */
+.jspread{position:absolute;width:min(780px,calc(100% - 88px));height:492px;border-radius:20px;cursor:pointer;transform-style:preserve-3d;transition:transform .58s cubic-bezier(.22,1,.36,1),opacity .45s ease}
+.jspread.active{cursor:default}
+.jbook{position:relative;width:100%;height:100%;padding:9px 11px 12px;border-radius:20px;background:linear-gradient(145deg,#D9C8F4 0%,#C4B1ED 55%,#B39CE0 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(59,40,72,.2),0 26px 52px rgba(145,118,198,.26),0 10px 22px rgba(40,33,50,.13);transform-style:preserve-3d}
+.jspread:not(.active) .jbook{box-shadow:0 16px 34px rgba(40,33,50,.12)}
+.jwrap.is-in[data-dir="1"] .jspread.active .jbook{animation:jTurnNext .56s cubic-bezier(.22,1,.36,1) both}
+.jwrap.is-in[data-dir="-1"] .jspread.active .jbook{animation:jTurnPrev .56s cubic-bezier(.22,1,.36,1) both}
+
+/* Washi tab peeking from top-right notebook cover */
+.jcover-tab{position:absolute;right:34px;top:-6px;width:44px;height:14px;border-radius:3px 3px 0 0;background:repeating-linear-gradient(45deg,rgba(243,160,184,.72) 0 6px,rgba(255,244,248,.92) 6px 12px);box-shadow:0 -2px 6px rgba(40,33,50,.08);pointer-events:none}
+
+/* Connected cream notebook pages inside hardcover */
+.jpages{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%;border-radius:12px;background:#F5EDE0;box-shadow:0 4px 0 #ECE1D0,0 7px 0 rgba(255,252,249,.85),0 10px 18px rgba(40,33,50,.14);overflow:hidden}
+.jspine{position:absolute;left:50%;top:0;bottom:0;width:28px;transform:translateX(-50%);z-index:5;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(59,40,72,.1) 46%,rgba(40,33,50,.16) 50%,rgba(59,40,72,.08) 54%,transparent)}
+.jspine::after{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:1px;border-left:1.5px dashed rgba(59,40,72,.2)}
+
+.jpage{position:relative;min-height:0;padding:22px 24px;display:flex;flex-direction:column;background-color:#FFFDF7;color:var(--ink);overflow:hidden}
+.jpage--left{border-radius:12px 3px 3px 12px;background-image:radial-gradient(rgba(196,177,237,.22) 1px,transparent 1px);background-size:16px 16px;justify-content:space-between;padding-right:26px}
+.jpage--right{border-radius:3px 12px 12px 3px;padding-left:28px;gap:6px;overflow-y:auto;background-image:repeating-linear-gradient(180deg,transparent 0 26px,rgba(196,177,237,.2) 26px 27px)}
+.jpage--right::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;pointer-events:none;background:linear-gradient(135deg,transparent 50%,rgba(196,177,237,.26) 50%);border-top-left-radius:6px}
+
+/* ── Left Page: Polaroid Frame, Washi Tape, Paper Clip & Captions ── */
+.jclip{position:absolute;left:18px;top:-4px;width:20px;height:38px;z-index:4;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(40,33,50,.18))}
+.jpolaroid{position:relative;margin:10px auto 4px;width:min(100%,286px);padding:11px 11px 12px;background:#fff;border-radius:4px;border:1px solid rgba(40,33,50,.06);box-shadow:0 12px 26px rgba(40,33,50,.12),0 2px 6px rgba(40,33,50,.06);transform:rotate(-2.2deg)}
+.jwashi{position:absolute;left:50%;top:-11px;width:78px;height:22px;transform:translateX(-50%) rotate(-3deg);z-index:4;background:repeating-linear-gradient(45deg,rgba(243,160,184,.58) 0 7px,rgba(255,244,248,.88) 7px 14px),repeating-linear-gradient(-45deg,rgba(243,160,184,.36) 0 7px,transparent 7px 14px);box-shadow:0 2px 5px rgba(40,33,50,.1);clip-path:polygon(4% 0,96% 2%,100% 34%,96% 68%,100% 100%,3% 98%,0 66%,4% 32%)}
+.jphoto{position:relative;height:222px;border-radius:4px;background:var(--pc);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(40,33,50,.06)}
+.jphoto .project-art{top:16px;height:68%}
+.jphoto .num{font-size:clamp(3.8rem,6.5vw,5.2rem);bottom:-12px;right:8px}
+.jpolaroid-cap{margin:10px 0 0;text-align:center;font:600 1.38rem/1.1 var(--font-hand);color:var(--ink);letter-spacing:.01em}
+
+.jleft-doodles{position:relative;display:flex;align-items:flex-end;justify-content:space-between;margin:-6px 2px 0;pointer-events:none}
+.jcam{width:34px;height:26px;transform:rotate(-8deg);filter:drop-shadow(0 3px 6px rgba(40,33,50,.12))}
+.jflower-doodle{width:22px;height:22px;transform:rotate(12deg)}
+
+.jcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.73rem;color:var(--mute);padding-top:4px;border-top:1px dashed rgba(196,177,237,.4)}
+.jcaption span{font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.jcaption em{font-style:normal;opacity:.92}
+
+/* ── Right Page: Sticker Category, Handwritten Title, Star Bullets, Chips & Stamp ── */
+.jpage-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.jtag{font-size:.68rem;font-weight:700;color:var(--plum);text-transform:uppercase;letter-spacing:.07em;padding:4px 10px;border-radius:99px;background:#EBE2FA}
+.jfolio{display:inline-flex;align-items:center;gap:8px;font:700 .78rem var(--font-body);color:var(--mute)}
+.jfolio::after{content:"";display:block;width:28px;height:1px;background:rgba(196,177,237,.65)}
+
+.jtitle-row{display:flex;align-items:center;gap:10px}
+.jpage--right h3{font:700 clamp(1.75rem,2.4vw,2.15rem)/1.05 var(--font-hand);color:var(--ink);letter-spacing:.01em}
+.jtitle-burst{display:block;width:16px;height:16px;background:radial-gradient(circle at 20% 20%,var(--color-pink) 2px,transparent 2.5px),linear-gradient(25deg,transparent 42%,var(--color-pink) 44% 56%,transparent 58%),linear-gradient(-15deg,transparent 42%,var(--color-lavender) 44% 56%,transparent 58%);opacity:.85}
+.jrole{font-size:.82rem;font-weight:600;color:var(--mute)}
+.jnotes{list-style:none;margin:4px 0;padding:0;display:grid;gap:5px;font-size:.78rem;line-height:1.45;color:var(--ink)}
+.jnotes li{position:relative;padding-left:16px}
+.jnotes li::before{content:"★";position:absolute;left:0;top:1px;font-size:.66rem;color:#e5b84b}
+
+.jchips{margin-top:auto;gap:6px;padding-top:4px}
+.jchips span{font-size:.73rem;padding:4px 10px;border-radius:9px;font-weight:600;color:var(--ink);border:1px solid rgba(59,40,72,.08);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease}
+.jchips span:nth-child(5n+1){background:#EBE2FA}
+.jchips span:nth-child(5n+2){background:#FCE6EE}
+.jchips span:nth-child(5n+3){background:#E3F4F0}
+.jchips span:nth-child(5n+4){background:#E3F0FC}
+.jchips span:nth-child(5n+5){background:#FDF2D6}
+
+.jright-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-top:4px}
+.jactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.jactions .btn{padding:6px 14px;font-size:.8rem}
+.jstamp{box-shadow:0 6px 14px rgba(59,40,72,.2)}
+.jdoodle-subject{color:rgba(74,53,90,.62);flex:0 0 auto;pointer-events:none}
+
+@media(hover:hover) and (pointer:fine){
+  .jchips span:hover{transform:translate3d(0,-2px,0) scale(1.06);box-shadow:0 4px 10px rgba(59,40,72,.12)}
+}
+
+/* ── Active Spread Staggered Content Reveal ── */
+.jwrap.is-in .jspread.active .jpolaroid{animation:jPolaroidIn .52s cubic-bezier(.34,1.56,.64,1) .06s both}
+.jwrap.is-in .jspread.active .jphoto .project-art{animation:jArtIn .48s cubic-bezier(.34,1.56,.64,1) .12s both}
+.jwrap.is-in .jspread.active .jcaption{animation:skRise .42s ease .16s both}
+.jwrap.is-in .jspread.active .jfolio,.jwrap.is-in .jspread.active .num{animation:jArtIn .42s ease .08s both}
+.jwrap.is-in .jspread.active .jpage-top{animation:skRise .4s ease .1s both}
+.jwrap.is-in .jspread.active .jtitle-row{animation:skRise .44s cubic-bezier(.22,1,.36,1) .14s both}
+.jwrap.is-in .jspread.active .jrole{animation:skRise .42s ease .18s both}
+.jwrap.is-in .jspread.active .jnotes li{animation:skRise .4s ease calc(.22s + var(--hi,0) * 55ms) both}
+.jwrap.is-in .jspread.active .jchips span{animation:jChipIn .38s cubic-bezier(.34,1.56,.64,1) calc(.32s + var(--ci,0) * 45ms) both}
+.jwrap.is-in .jspread.active .jright-bottom{animation:skRise .42s ease .44s both}
+
+/* ── Arrow Controls & Progress Dots ── */
+.jbtn{position:absolute;top:50%;z-index:20;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(59,40,72,.1);background:var(--panel);color:var(--plum);box-shadow:0 8px 22px var(--color-shadow),0 4px 12px rgba(40,33,50,.1);font:600 1.15rem/1 var(--font-body);cursor:pointer;display:grid;place-items:center;transition:transform .2s cubic-bezier(.34,1.56,.64,1),opacity .2s,box-shadow .2s}
+.jbtn--prev{left:max(6px,calc(50% - 442px))}
+.jbtn--next{right:max(6px,calc(50% - 442px))}
+.jbtn:hover:not(:disabled){transform:translateY(-50%) scale(1.08);box-shadow:0 12px 26px rgba(196,177,237,.4)}
+.jbtn:disabled{opacity:.35;cursor:default}
+.jbar{display:flex;align-items:center;justify-content:center;margin-top:10px}
+.jdots{display:flex;gap:6px;align-items:center}
+.jdots i{display:block;width:7px;height:7px;border-radius:50%;background:var(--lav);transition:transform .25s,opacity .25s;opacity:.6}
+.jdots i.on{background:var(--mute);transform:scale(1.35);opacity:1}
+
+@keyframes jDeckRise{from{opacity:0;transform:translate3d(0,22px,0) scale(.97)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes jTurnNext{from{transform:perspective(1200px) rotateY(9deg) rotateZ(1.1deg) scale(.96)}to{transform:perspective(1200px) rotateY(0deg) rotateZ(0deg) scale(1)}}
+@keyframes jTurnPrev{from{transform:perspective(1200px) rotateY(-9deg) rotateZ(-1.1deg) scale(.96)}to{transform:perspective(1200px) rotateY(0deg) rotateZ(0deg) scale(1)}}
+@keyframes jNumPop{from{opacity:0;transform:translate3d(0,-6px,0) scale(.75)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes jPolaroidIn{from{opacity:0;transform:rotate(-4deg) scale(.94)}to{opacity:1;transform:rotate(-2.2deg) scale(1)}}
+@keyframes jArtIn{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
+@keyframes jChipIn{from{opacity:0;transform:scale(.76)}to{opacity:1;transform:scale(1)}}
+
+@media(max-width:720px){
+  .projects-layout{gap:26px}
+  .jspreads{height:655px}
+  .jspread{width:min(336px,calc(100% - 68px));height:632px}
+  .jbook{padding:7px}
+  .jpages{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .jspine{left:0;right:0;top:248px;bottom:auto;width:auto;height:14px;transform:none;background:linear-gradient(180deg,transparent,rgba(59,40,72,.11) 50%,transparent)}
+  .jspine::after{left:12px;right:12px;top:50%;bottom:auto;width:auto;height:1px;border-left:0;border-top:1px dashed rgba(59,40,72,.22)}
+  .jpage{padding:14px 15px}
+  .jpage--left{border-radius:11px 11px 2px 2px;padding-bottom:10px}
+  .jpage--right{border-radius:2px 2px 11px 11px;padding-top:12px}
+  .jpolaroid{margin:6px auto 2px;width:min(100%,240px);padding:8px 8px 9px}
+  .jphoto{height:128px}
+  .jphoto .project-art{top:10px;height:72%}
+  .jphoto .num{font-size:3.1rem;bottom:-10px}
+  .jpolaroid-cap{font-size:1.12rem;margin-top:6px}
+  .jleft-doodles,.jclip,.jdeck-decos,.jnote-strip,.jplane{display:none}
+  .jpage--right h3{font-size:1.6rem}
+  .jbtn{width:32px;height:32px;font-size:.95rem}
+  .jbtn--prev{left:2px}.jbtn--next{right:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .proj-hchar,.proj-sub,.projects-me-stage,.jwrap,.jspreads,.jdeco,.jdeco-petal,.jmargin-note,.jcount-num{opacity:1;transform:none;animation:none!important}
+  .proj-underline path{stroke-dashoffset:0;animation:none!important}
+  .projects-me-float{animation:none!important}
+  .jwrap.is-in[data-dir] .jspread.active .jbook,.jwrap.is-in .jspread.active *{animation:none!important}
+  .jspread,.jbtn,.jdots i,.jchips span,.jactions .btn{transition:none}
+}
